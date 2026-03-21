@@ -2,10 +2,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Footer from "./components/Footer";
-import Subscription from "./pages/Subscription";
+import Pricing from "./pages/Pricing";
 import DashboardLayout from "./components/DashboardLayout";
-import SubscriptionDetails from "./pages/SubscriptionDetails";
-import Plans from "./pages/Plans";
 
 function AppContent() {
   const location = useLocation();
@@ -16,9 +14,8 @@ function AppContent() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/subscription" element={<Subscription />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/dashboard/*" element={<DashboardLayout />} />
-        <Route path="/plans" element={<Plans />} />
       </Routes>
       {!isDashboardRoute && <Footer />}
     </>

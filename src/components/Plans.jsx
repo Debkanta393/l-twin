@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SubscriptionForm from "../components/SubscriptionForm";
+import SubscriptionForm from "./SubscriptionForm";
 
 const plans = [
   {

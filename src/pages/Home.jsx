@@ -3,7 +3,7 @@ import Typewriter from "typewriter-effect";
 import PlatformOverview from '../components/PlatformOverview';
 import { motion } from "framer-motion";
 import { Card, CardContent } from "../components/ui/card";
-import Plans from "./Plans"
+import Plans from "../components/Plans"
 import {BrainCircuit, AlignEndHorizontal, Handshake, Settings, Cpu, Workflow, LineChart, LayoutDashboard } from "lucide-react"
 
 export default function Home() {

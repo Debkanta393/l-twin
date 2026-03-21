@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import DashboardHome from "../pages/DashboardHome";
-import Subscription from "../pages/Subscription";
+import Subscription from "../pages/Pricing";
 import Footer from "./Footer";
 import SubscriptionDetails from "../pages/SubscriptionDetails";
 import RecommendedPlan from "../pages/RecomendedPlans";
