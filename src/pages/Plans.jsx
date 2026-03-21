@@ -1,29 +1,26 @@
-import React, {useState} from "react";
-import SubscriptionForm from "../components/SubscriptionForm"
+import React, { useState } from "react";
+import SubscriptionForm from "../components/SubscriptionForm";
 
 const plans = [
   {
     name: "Starter",
-    tagline: "Simple Needs APP (SNAPP)",
-    price: "$12/month or $97/year",
+    monthly: 29,
     desc: "A private way to chat with your data and get quick insights.",
     color: "from-gray-700 to-gray-900 border-gray-500",
-    button: "Current Plan",
+    button: "Choose Plan",
     features: [
       "Basic AI insights",
       "1 business model",
       "Limited automation",
       "Email support"
     ],
-    isCurrent: true,
   },
   {
     name: "Growth",
-    tagline: "APP-rentice",
-    price: "$979 start-up + $116.40/mo or $97/mo (yearly)",
+    monthly: 59,
     desc: "Streamline your workflows into one smart app.",
     color: "from-yellow-600 to-amber-800 border-yellow-500",
-    button: "Upgrade to Gold",
+    button: "Upgrade",
     features: [
       "Advanced analytics",
       "Up to 5 workflows",
@@ -33,11 +30,10 @@ const plans = [
   },
   {
     name: "Scale",
-    tagline: "Con-TextMiner",
-    price: "$9,797 start-up + $596.40/mo or $497/mo (yearly)",
+    monthly: 99,
     desc: "Turn messy docs & emails into a searchable brain.",
     color: "from-purple-700 to-indigo-900 border-purple-500",
-    button: "Upgrade to Platinum",
+    button: "Upgrade",
     features: [
       "Full business twin modeling",
       "Unlimited workflows",
@@ -47,11 +43,10 @@ const plans = [
   },
   {
     name: "Enterprise",
-    tagline: "Pro-FitMiner",
-    price: "$49,797 start-up + $1,174.80/mo or $979/mo (yearly)",
-    desc: "Model your operations, simulate fixes & scale profitably.",
+    monthly: null,
+    desc: "Custom solutions for large-scale businesses.",
     color: "from-blue-700 to-cyan-900 border-blue-500",
-    button: "Upgrade to Diamond",
+    button: "Contact Us",
     features: [
       "Custom AI solutions",
       "Dedicated infrastructure",
@@ -62,43 +57,79 @@ const plans = [
 ];
 
 const Plans = () => {
-
   const [showForm, setShowForm] = useState(false);
   const [buttonType, setButtonType] = useState(null);
+  const [isYearly, setIsYearly] = useState(false);
+
+  const getPrice = (monthly) => {
+    if (!monthly) return "Contact Us";
+
+    if (isYearly) {
+      const yearly = monthly * 12;
+      const discounted = yearly * 0.85; // 15% discount
+      return `$${discounted.toFixed(0)}/year`;
+    }
+
+    return `$${monthly}/month`;
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white py-16 px-6">
-      <div className="max-w-7xl mx-auto text-center mb-14">
-        <h1 className="text-4xl font-extrabold mb-4">Flexible Plans for Every Stage</h1>
+      
+      {/* Header */}
+      <div className="max-w-7xl mx-auto text-center mb-10">
+        <h1 className="text-4xl font-extrabold mb-4">
+          Flexible Plans for Every Stage
+        </h1>
         <p className="text-gray-400 max-w-2xl mx-auto">
-          Choose the plan that fits your growth — from personal insights to full business optimization.
+          Choose the plan that fits your growth.
         </p>
+
+        {/* Toggle */}
+        <div className="flex items-center justify-center mt-6 gap-4">
+          <span className={!isYearly ? "text-white" : "text-gray-400"}>
+            Monthly
+          </span>
+
+          <button
+            onClick={() => setIsYearly(!isYearly)}
+            className="w-14 h-7 bg-gray-700 rounded-full relative"
+          >
+            <div
+              className={`h-6 w-6 bg-white rounded-full absolute top-0.5 transition-all ${
+                isYearly ? "left-7" : "left-0.5"
+              }`}
+            />
+          </button>
+
+          <span className={isYearly ? "text-white" : "text-gray-400"}>
+            Yearly (15% off)
+          </span>
+        </div>
       </div>
 
+      {/* Plans */}
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={`relative rounded-2xl border ${plan.color} bg-gradient-to-br p-[1px] hover:scale-102 transition-transform`}
+            className={`relative rounded-2xl border ${plan.color} bg-gradient-to-br p-[1px]`}
           >
-            {plan.name === "Growth" &&
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-500 to-indigo-600 text-xs uppercase px-3 py-1 rounded-full font-semibold tracking-wider">
-            Recommended
-          </div>
-            }
             <div className="h-full rounded-2xl bg-gray-950 p-6 flex flex-col justify-between">
+              
               <div>
                 <h2 className="text-2xl font-bold mb-2">{plan.name}</h2>
-                <p className="text-sm text-gray-400 mb-3">{plan.tagline}</p>
-                <p className="text-xl font-semibold mb-2">{plan.price}</p>
+
+                <p className="text-xl font-semibold mb-2">
+                  {getPrice(plan.monthly)}
+                </p>
+
                 <p className="text-gray-400 text-sm mb-6">{plan.desc}</p>
+
                 <ul className="space-y-2 text-left">
                   {plan.features.map((feature, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start space-x-2 text-gray-300"
-                    >
-                      <span className="text-green-400 mt-1">✔</span>
+                    <li key={index} className="flex space-x-2 text-gray-300">
+                      <span className="text-green-400">✔</span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -106,12 +137,11 @@ const Plans = () => {
               </div>
 
               <button
-                className={`mt-8 w-full py-2.5 rounded-xl font-semibold text-sm transition-colors ${
-                  plan.isCurrent
-                    ? "bg-gray-700 cursor-default text-gray-300"
-                    : "bg-gradient-to-r from-amber-400 to-[#cdb383] hover:from-[#cdb383] hover:to-amber-400 hover:opacity-90 cursor-pointer"
-                }`}
-                onClick={()=> {setButtonType(plan.name); setShowForm(true)}}
+                className="mt-8 w-full py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-400 to-[#cdb383]"
+                onClick={() => {
+                  setButtonType(plan.name);
+                  setShowForm(true);
+                }}
               >
                 {plan.button}
               </button>
@@ -119,7 +149,12 @@ const Plans = () => {
           </div>
         ))}
       </div>
-      <SubscriptionForm showForm={showForm} setShowForm={setShowForm} buttonType={buttonType}/>
+
+      <SubscriptionForm
+        showForm={showForm}
+        setShowForm={setShowForm}
+        buttonType={buttonType}
+      />
     </div>
   );
 };

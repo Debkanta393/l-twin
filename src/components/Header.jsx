@@ -17,7 +17,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <img src="./logo.png" alt="logo" className="w-16 h-16 md:w-40 md:h-16" />
+          <img src="./logo.png" alt="logo" className="w-28 h-14 md:w-40 md:h-16" />
         </Link>
 
         <div className="flex items-center gap-10">

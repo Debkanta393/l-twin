@@ -292,11 +292,11 @@ export default function Home() {
             <Plans />
 
             {/* Trial form */}
-            <section className="relative w-full bg-[#fff8e7] overflow-hidden py-20">
+            <section className="relative w-full bg-[#fff8e7] overflow-hidden py-20 px-5">
                 <h2 className='text-center text-3xl font-bold'>Build Your L-twin Today</h2>
                 <p className='text-black text-center text-lg'>Start transforming your business with AI that works like a second brain — always learning, always improving.</p>
                 <form action="" className='max-w-xl mx-auto bg-white border-2 border-[#cfb382] mt-10 rounded-2xl p-10'>
-                    <div className='grid grid-cols-2 items-center gap-5'>
+                    <div className='grid grid-cols-1 md:grid-cols-2 items-center gap-5'>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="" className='text-[#666666] text-md font-medium'>First Name</label>
                             <input type="text" className='rounded-xl rounded-lg border border-gray-200 w-full p-2' />
@@ -310,7 +310,7 @@ export default function Home() {
                         <label htmlFor="" className='text-[#666666] text-md font-medium'>Work Email</label>
                         <input type="text" className='rounded-xl rounded-lg border border-gray-200 w-full p-2' />
                     </div>
-                    <div className='grid grid-cols-2 items-center gap-5 mt-5'>
+                    <div className='grid grid-cols-1 md:grid-cols-2 items-center gap-5 mt-5'>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="" className='text-[#666666] text-md font-medium'>Company / Institution</label>
                             <input type="text" className='rounded-xl rounded-lg border border-gray-200 w-full p-2' />
